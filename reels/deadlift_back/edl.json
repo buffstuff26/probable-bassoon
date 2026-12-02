@@ -1,0 +1,317 @@
+{
+ "name": "deadlift_back",
+ "keyword": "DEADLIFT",
+ "sources": {
+  "raw": "/tmp/claude-0/r2/v/raw.bin"
+ },
+ "words": {
+  "raw": "/tmp/claude-0/r2/raw.json"
+ },
+ "times": {
+  "raw": {
+   "29": [
+    8.04,
+    8.22
+   ],
+   "191": [
+    55.12,
+    55.3
+   ],
+   "220": [
+    65.98,
+    66.1
+   ],
+   "234": [
+    68.76,
+    69.34
+   ],
+   "239": [
+    71.26,
+    71.7
+   ],
+   "247": [
+    73.94,
+    74.0
+   ],
+   "293": [
+    87.7,
+    87.92
+   ],
+   "298": [
+    89.26,
+    89.34
+   ],
+   "328": [
+    97.12,
+    97.38
+   ],
+   "284": [
+    83.69,
+    83.88
+   ],
+   "331": [
+    97.86,
+    98.05
+   ],
+   "253": [
+    74.96,
+    75.05
+   ],
+   "254": [
+    75.2,
+    75.6
+   ],
+   "285": [
+    85.86,
+    86.32
+   ]
+  }
+ },
+ "fix": {
+  "raw": {
+   "8": "kg,",
+   "23": "kg",
+   "26": "kg.",
+   "29": "Tip",
+   "63": "bracing",
+   "213": "I",
+   "234": "RDL",
+   "245": "bar.",
+   "247": "In",
+   "284": "This",
+   "285": "180kg.",
+   "286": "",
+   "293": "Let's",
+   "296": "RPE 6.",
+   "298": "I'm",
+   "301": "bottoms-up",
+   "302": "",
+   "328": "Brace,",
+   "329": "pull",
+   "191": "Two",
+   "211": "For",
+   "220": "For",
+   "254": "If",
+   "332": "Just"
+  }
+ },
+ "caption_keywords": "\\b(deadlift|back|straight|brace|bracing|hinge|belly|thighs|slack|RDL|180kg|250|120)\\b",
+ "blocks": [
+  {
+   "src": "raw",
+   "keep": [
+    [
+     0,
+     26
+    ]
+   ],
+   "title": "120KG \u2192 250KG"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     29,
+     41
+    ]
+   ],
+   "title": "TIP: KEEP YOUR BACK STRAIGHT"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     42,
+     64
+    ]
+   ],
+   "title": "ROUNDS MID-LIFT = BRACING"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     65,
+     83
+    ]
+   ],
+   "title": "NEVER STRAIGHT = HINGE"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     191,
+     210
+    ],
+    [
+     211,
+     218
+    ]
+   ],
+   "title": "2 WAYS TO SET UP"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     220,
+     224
+    ],
+    [
+     234,
+     236
+    ],
+    [
+     239,
+     245
+    ],
+    [
+     247,
+     253
+    ]
+   ],
+   "title": "TOP-DOWN (BEGINNERS)"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     254,
+     277
+    ]
+   ],
+   "title": "BOTTOMS-UP: BELLY TO THIGHS"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     285,
+     286
+    ],
+    [
+     293,
+     296
+    ],
+    [
+     298,
+     324
+    ],
+    [
+     328,
+     331
+    ]
+   ],
+   "title": "180KG, BOTTOMS-UP"
+  },
+  {
+   "src": "raw",
+   "t": [
+    98.0,
+    106.3
+   ],
+   "silent": true,
+   "card": "steps"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     332,
+     334
+    ]
+   ],
+   "title": ""
+  }
+ ],
+ "cards": {
+  "steps": {
+   "tag": "BOTTOMS-UP SETUP",
+   "items": [
+    "Start with a rounded back",
+    "Drive belly through thighs",
+    "Back flattens",
+    "Brace, pull the slack"
+   ]
+  }
+ },
+ "variants": {
+  "1": {
+   "sp": 1.08,
+   "mir": false,
+   "zoom": 1.0,
+   "eq": "eq=brightness=0.03:contrast=1.05:saturation=1.08",
+   "font": "DejaVu Sans",
+   "cap_y": 1180,
+   "acc": "1E6BFF",
+   "cold": null,
+   "bpm": 92,
+   "root": 55,
+   "hook": "Why your back rounds\\Non every deadlift",
+   "cta": "Comment \"DEADLIFT\" and I'll send you\\Nmy 180kg deadlift blueprint"
+  },
+  "2": {
+   "sp": 1.05,
+   "mir": true,
+   "zoom": 1.05,
+   "eq": "eq=brightness=0.05:contrast=1.07:gamma_r=1.03",
+   "font": "Liberation Sans",
+   "cap_y": 1240,
+   "acc": "E04038",
+   "cold": [
+    104.4,
+    106.0
+   ],
+   "bpm": 104,
+   "root": 57,
+   "hook": "Is it your brace\\Nor your hinge?",
+   "cta": "Want my 180kg deadlift blueprint?\\NComment \"DEADLIFT\""
+  },
+  "3": {
+   "sp": 1.1,
+   "mir": false,
+   "zoom": 1.08,
+   "eq": "eq=brightness=0.02:contrast=1.09:saturation=0.97",
+   "font": "DejaVu Serif",
+   "cap_y": 1120,
+   "acc": "1FA25A",
+   "cold": null,
+   "bpm": 98,
+   "root": 52,
+   "hook": "2 setups that fix\\Na rounded back",
+   "cta": "Comment \"DEADLIFT\" for my\\Nfree 180kg deadlift blueprint"
+  },
+  "4": {
+   "sp": 1.12,
+   "mir": true,
+   "zoom": 1.03,
+   "eq": "eq=brightness=0.06:contrast=1.03:saturation=1.15:gamma_b=1.04",
+   "font": "Liberation Serif",
+   "cap_y": 1200,
+   "acc": "F08214",
+   "cold": null,
+   "bpm": 110,
+   "root": 50,
+   "hook": "The setup that took me\\Nfrom 120kg to 250kg",
+   "cta": "Comment \"DEADLIFT\" and the 180kg\\Nblueprint lands in your DMs"
+  },
+  "5": {
+   "sp": 1.07,
+   "mir": false,
+   "zoom": 1.06,
+   "eq": "eq=brightness=0.01:contrast=1.06:saturation=1.1",
+   "font": "DejaVu Sans",
+   "cap_y": 1260,
+   "acc": "7A4DFF",
+   "cold": [
+    104.4,
+    106.0
+   ],
+   "bpm": 88,
+   "root": 48,
+   "hook": "Stop deadlifting with\\Na rounded back",
+   "cta": "Stuck under 180kg? Comment\\N\"DEADLIFT\" for my blueprint"
+  }
+ }
+}
