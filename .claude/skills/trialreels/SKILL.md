@@ -1,0 +1,58 @@
+---
+name: trialreels
+description: Turn raw talking-head footage plus a finished reference video (Google Drive folder link) into 5 Instagram trial-reel variations, then schedule them in Metricool 5 days apart. Use when the user runs /trialreels or shares a Drive folder of raw footage + reference video for trial reels.
+---
+
+# /trialreels
+
+Input: a public Google Drive folder with raw clip(s) and a "Reference video" (the finished edit),
+plus the comment keyword (e.g. BRACE, SLACK PULL, DEADLIFT). If no keyword was given, ask once.
+Pipeline code lives in `tools/trial_reel/`; each reel gets `reels/<name>/edl.json` + `reels/<name>/out/`.
+
+## 1. Download (scratchpad, one dir per job)
+- List: `python3 -I -c "import gdown; [print(f.id,'|',f.path) for f in gdown.download_folder('<url>',skip_download=True,quiet=True)]"`
+- Fetch each id: `curl -sL -o <name>.bin "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"`
+  (drive.usercontent.google.com is allowed; googleusercontent doc hosts are not, so don't use gdown to download).
+- `ffprobe` each file (duration, rotation). iPhone .MOV is HEVC with rotation; ffmpeg auto-rotates.
+
+## 2. Transcribe
+`python3 tools/trial_reel/transcribe.py <job_dir> ref=<ref.bin> raw1=<raw1.bin> ...` (large-v3-turbo, word timestamps).
+If faster-whisper/av errors, `pip install -U faster-whisper av`.
+
+## 3. Match the reference
+- Print each transcript as numbered words (`i:start-end word`). Map every sentence in the reference to the raw clip + word indices it came from. Follow the reference's clip order closely.
+- Tile reference frames (`fps=1/3,tile`) to copy its section titles and spot silent b-roll/demo shots (find them in the raw by frames; add as `{"src","t":[a,b],"silent":true,"card":...}`).
+- Remove: stutters/repeats, restarted sentences (keep the last clean take), uh/um, filler "so", "basically", "okay", "lah", "and then" used as filler, dead air. Keep grammar intact.
+
+## 4. Write `reels/<name>/edl.json`
+Copy `reels/slack_pull/edl.json` as the template: `blocks` (keep ranges by word index, a top `title` per block),
+`fix` (caption spelling: "fog lift"->forklift etc.), `cards`, `caption_keywords`, 5 `variants`.
+Variants must differ (duplicate-detector hacks): speed 1.05–1.12, mirror on 2 of 5, zoom 1.0–1.08, brightness/contrast,
+font, caption height, accent colour, music bpm/key, optional 1.5 s lift cold-open, and a different curiosity HOOK each.
+CTA text must contain the keyword in quotes and "180kg deadlift blueprint" (or the relevant blueprint). The renderer
+puts the CTA at 64% of the video (2/3 point) — do not move it to the end.
+
+## 5. Render + fix cut points
+`python3 tools/trial_reel/render.py reels/<name>/edl.json <work> <out> 1` then
+`python3 tools/trial_reel/verify.py <out>/<name>_v1.mp4`.
+Whisper word edges are often 0.2–0.5 s off where a filler runs into the next word, so leftovers show up as
+fillers. For each one, test candidate start times by transcribing a 1.3 s window from each candidate and take the
+first time whose first word is the wanted word; put it in `times` (`{"src": {"idx": [start, end]}}` = exact cut).
+Iterate until verify shows no fillers/repeats (a leading "So" Whisper hears even inside the next word is its prior).
+Then render all 5 and check a frame tile of each (titles, captions, CTA box, cards not overlapping).
+
+## 6. Publish
+- Copy outputs to `reels/<name>/out/`, commit, push to the session branch. Metricool fetches from
+  `https://raw.githubusercontent.com/buffstuff26/probable-bassoon/<branch>/reels/<name>/out/<file>` (repo is public).
+- Metricool (connector): `getBrandSettings` (brand 8315051, Asia/Kuala_Lumpur), `getScheduledPosts` to avoid
+  clashing with existing trial reels, `getBestTimeToPostByNetwork`, then one `createScheduledPost` per video,
+  first one tomorrow, 5 days apart, `instagramData.type = "TRIAL_REEL"`, autoPublish true.
+  Create posts ONE AT A TIME and re-list after any interruption so nothing is double-posted.
+- Caption format (matches the account's existing posts):
+  `<short question or tag-a-friend line> 👇\n\nComment "<KEYWORD>" and I'll send you my free 180KG Deadlift Blueprint.`
+  Use a different first line for each of the 5.
+- ManyChat has no connector here: tell the user to add a comment-keyword automation for <KEYWORD> that DMs the
+  blueprint link (or run this from a session on their laptop with the browser).
+
+## 7. Report
+Table of the 5 videos (length, hook, CTA time) with Metricool dates/times, anything not verified.
