@@ -41,6 +41,18 @@ first time whose first word is the wanted word; put it in `times` (`{"src": {"id
 Iterate until verify shows no fillers/repeats (a leading "So" Whisper hears even inside the next word is its prior).
 Then render all 5 and check a frame tile of each (titles, captions, CTA box, cards not overlapping).
 
+## 5b. No raw footage? Remix the finished reel
+For follow-up batches of an older reel that only exists as the finished edit in Metricool, download it from
+`static.metricool.com` (media URL from `getScheduledPosts`) and write `reels/<name>/remix.json`
+(see `reels/bulldog_grip/remix.json`): `cover_box` = where the old burned-in hook sits, `title_until` = when it
+disappears. `python3 tools/trial_reel/remix.py reels/<name>/remix.json <work> <out>` trims the start, changes
+speed/crop/colour, covers the old hook with a new banner and adds a CTA at 64%. Never mirror (burned-in text flips).
+
+## Follow-up batches
+When a series is running out, check `getScheduledPosts` for its last date and schedule the next batch
+at the interval the user asks for (e.g. every 4 days), starting one interval after that last post, same time slot.
+Existing slots: BRACE 10:07, DEADLIFT 11:07, SLACK PULL 18:07, BENCH 20:07.
+
 ## 6. Publish
 - Copy outputs to `reels/<name>/out/`, commit, push to the session branch. Metricool fetches from
   `https://raw.githubusercontent.com/buffstuff26/probable-bassoon/<branch>/reels/<name>/out/<file>` (repo is public).
