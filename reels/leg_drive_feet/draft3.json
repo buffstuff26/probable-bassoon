@@ -1,0 +1,190 @@
+{
+ "name": "leg_drive_draft3",
+ "keyword": "BENCH",
+ "sources": {
+  "c01": "/tmp/claude-0/ld/v/c01.bin",
+  "c05": "/tmp/claude-0/ld/v/c05.bin",
+  "c07": "/tmp/claude-0/ld/v/c07.bin",
+  "c11": "/tmp/claude-0/ld/v/c11.bin"
+ },
+ "words": {
+  "c01": "/tmp/claude-0/ld/c01.json",
+  "c05": "/tmp/claude-0/ld/c05.json",
+  "c07": "/tmp/claude-0/ld/c07.json",
+  "c11": "/tmp/claude-0/ld/c11.json"
+ },
+ "times": {
+  "c01": {
+   "179": [
+    40.28,
+    40.46
+   ],
+   "94": [
+    19.68,
+    20.18
+   ]
+  }
+ },
+ "fix": {
+  "c01": {
+   "298": "When",
+   "372": "Your",
+   "414": "If",
+   "452": "At",
+   "179": "I",
+   "338": "If",
+   "42": "If",
+   "94": "When",
+   "134": "If"
+  },
+  "c11": {
+   "113": "If",
+   "25": "But"
+  },
+  "c07": {
+   "0": "That's"
+  }
+ },
+ "caption_keywords": "\\b(feet|heels|floor|knee|knees|shin|shins|bench|butt|leg drive|90|degrees|mid range|shoe|hip|hips)\\b",
+ "blocks": [
+  {
+   "src": "c11",
+   "keep": [
+    [
+     113,
+     128
+    ]
+   ],
+   "title": "BUTT OFF THE BENCH"
+  },
+  {
+   "src": "c05",
+   "keep": [
+    [
+     0,
+     11
+    ]
+   ],
+   "title": ""
+  },
+  {
+   "src": "c11",
+   "keep": [
+    [
+     0,
+     24
+    ]
+   ],
+   "title": "THE COMMON ADVICE"
+  },
+  {
+   "src": "c11",
+   "keep": [
+    [
+     25,
+     64
+    ]
+   ],
+   "title": "LONG SHINS OR SHORT BENCH?"
+  },
+  {
+   "src": "c11",
+   "t": [
+    36.0,
+    39.0
+   ],
+   "silent": true,
+   "card": "why"
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     338,
+     367
+    ]
+   ],
+   "title": "FEET TOO FAR BACK = HIPS UP"
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     298,
+     315
+    ]
+   ],
+   "title": "90\u00b0 KEEPS YOU DOWN"
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     380,
+     403
+    ],
+    [
+     409,
+     413
+    ]
+   ],
+   "title": "STRONGEST IN MID-RANGE"
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     414,
+     439
+    ]
+   ],
+   "title": "STRONGEST IN MID-RANGE"
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     452,
+     462
+    ]
+   ],
+   "title": "AIM FOR 90\u00b0 OR MORE"
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     179,
+     200
+    ]
+   ],
+   "title": "WEAR A FLATTER SHOE"
+  }
+ ],
+ "cards": {
+  "why": {
+   "tag": "WHY IT FAILS",
+   "items": [
+    "Heels too far back",
+    "Big knee bend",
+    "Leg drive lifts your hips"
+   ]
+  }
+ },
+ "variants": {
+  "1": {
+   "sp": 1.0,
+   "mir": false,
+   "zoom": 1.0,
+   "eq": "eq=brightness=0.02:contrast=1.05:saturation=1.08",
+   "font": "DejaVu Sans",
+   "cap_y": 1180,
+   "acc": "1FA25A",
+   "cold": null,
+   "bpm": 97,
+   "root": 51,
+   "hook": "Your leg drive is lifting\\Nyour butt off the bench",
+   "cta": "Comment \"BENCH\" and I'll send you\\Nmy 100kg bench blueprint"
+  }
+ }
+}
