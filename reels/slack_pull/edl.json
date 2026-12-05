@@ -332,6 +332,82 @@
    "root": 48,
    "hook": "Pull the slack or waste\\Nhalf your strength",
    "cta": "Stuck off the floor? Comment\\N\"SLACK PULL\" for my blueprint"
+  },
+  "6": {
+   "sp": 1.04,
+   "mir": true,
+   "zoom": 1.04,
+   "eq": "eq=brightness=0.04:contrast=1.04:saturation=1.12",
+   "font": "DejaVu Serif",
+   "cap_y": 1210,
+   "acc": "D6336C",
+   "cold": null,
+   "bpm": 96,
+   "root": 53,
+   "hook": "Your bar is loose.\\NHere's why that matters",
+   "cta": "Comment \"SLACK PULL\" for my free\\N180kg deadlift blueprint"
+  },
+  "7": {
+   "sp": 1.09,
+   "mir": false,
+   "zoom": 1.07,
+   "eq": "eq=brightness=0.0:contrast=1.08",
+   "font": "Liberation Sans",
+   "cap_y": 1150,
+   "acc": "0F9D8A",
+   "cold": [
+    59.6,
+    61.3
+   ],
+   "bpm": 102,
+   "root": 56,
+   "hook": "Lift like a forklift,\\Nnot a crane",
+   "cta": "Comment \"SLACK PULL\" and I'll DM you\\Nmy 180kg deadlift blueprint"
+  },
+  "8": {
+   "sp": 1.06,
+   "mir": true,
+   "zoom": 1.02,
+   "eq": "eq=brightness=0.05:contrast=1.06:gamma_g=1.03",
+   "font": "DejaVu Sans",
+   "cap_y": 1250,
+   "acc": "2D5BE3",
+   "cold": null,
+   "bpm": 90,
+   "root": 51,
+   "hook": "Why the bar won't\\Nbreak off the floor",
+   "cta": "Want the 180kg blueprint?\\NComment \"SLACK PULL\""
+  },
+  "9": {
+   "sp": 1.11,
+   "mir": false,
+   "zoom": 1.05,
+   "eq": "eq=brightness=0.02:contrast=1.1:saturation=1.05",
+   "font": "Liberation Serif",
+   "cap_y": 1190,
+   "acc": "C2410C",
+   "cold": null,
+   "bpm": 108,
+   "root": 49,
+   "hook": "Pull the slack\\Nlike this",
+   "cta": "Comment \"SLACK PULL\" and the 180kg\\Nblueprint is yours"
+  },
+  "10": {
+   "sp": 1.05,
+   "mir": true,
+   "zoom": 1.08,
+   "eq": "eq=brightness=0.03:contrast=1.05:saturation=1.15",
+   "font": "DejaVu Sans",
+   "cap_y": 1230,
+   "acc": "6D28D9",
+   "cold": [
+    59.6,
+    61.3
+   ],
+   "bpm": 94,
+   "root": 54,
+   "hook": "Wedge your hips in\\Nbefore you pull",
+   "cta": "Stuck under 180kg?\\NComment \"SLACK PULL\""
   }
  }
 }

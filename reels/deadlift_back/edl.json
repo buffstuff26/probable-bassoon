@@ -312,6 +312,82 @@
    "root": 48,
    "hook": "Stop deadlifting with\\Na rounded back",
    "cta": "Stuck under 180kg? Comment\\N\"DEADLIFT\" for my blueprint"
+  },
+  "6": {
+   "sp": 1.04,
+   "mir": true,
+   "zoom": 1.04,
+   "eq": "eq=brightness=0.04:contrast=1.04:saturation=1.12",
+   "font": "DejaVu Serif",
+   "cap_y": 1210,
+   "acc": "D6336C",
+   "cold": null,
+   "bpm": 96,
+   "root": 53,
+   "hook": "If your back rounds,\\Nwatch this",
+   "cta": "Comment \"DEADLIFT\" for my free\\N180kg deadlift blueprint"
+  },
+  "7": {
+   "sp": 1.09,
+   "mir": false,
+   "zoom": 1.07,
+   "eq": "eq=brightness=0.0:contrast=1.08:saturation=1.0",
+   "font": "Liberation Sans",
+   "cap_y": 1150,
+   "acc": "0F9D8A",
+   "cold": [
+    104.4,
+    106.0
+   ],
+   "bpm": 102,
+   "root": 56,
+   "hook": "Brace problem or\\Nhinge problem?",
+   "cta": "Comment \"DEADLIFT\" and I'll DM you\\Nmy 180kg deadlift blueprint"
+  },
+  "8": {
+   "sp": 1.06,
+   "mir": true,
+   "zoom": 1.02,
+   "eq": "eq=brightness=0.05:contrast=1.06:gamma_g=1.03",
+   "font": "DejaVu Sans",
+   "cap_y": 1250,
+   "acc": "2D5BE3",
+   "cold": null,
+   "bpm": 90,
+   "root": 51,
+   "hook": "How I fixed my\\Nrounded-back deadlift",
+   "cta": "Want the 180kg blueprint?\\NComment \"DEADLIFT\""
+  },
+  "9": {
+   "sp": 1.11,
+   "mir": false,
+   "zoom": 1.05,
+   "eq": "eq=brightness=0.02:contrast=1.1:saturation=1.05",
+   "font": "Liberation Serif",
+   "cap_y": 1190,
+   "acc": "C2410C",
+   "cold": null,
+   "bpm": 108,
+   "root": 49,
+   "hook": "Beginners: set up\\Nyour deadlift like this",
+   "cta": "Comment \"DEADLIFT\" and the 180kg\\Nblueprint is yours"
+  },
+  "10": {
+   "sp": 1.05,
+   "mir": true,
+   "zoom": 1.08,
+   "eq": "eq=brightness=0.03:contrast=1.05:saturation=1.15",
+   "font": "DejaVu Sans",
+   "cap_y": 1230,
+   "acc": "6D28D9",
+   "cold": [
+    104.4,
+    106.0
+   ],
+   "bpm": 94,
+   "root": 54,
+   "hook": "Belly through thighs\\N= flat back",
+   "cta": "Stuck under 180kg?\\NComment \"DEADLIFT\""
   }
  }
 }

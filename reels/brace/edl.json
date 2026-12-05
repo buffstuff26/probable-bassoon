@@ -1,0 +1,386 @@
+{
+ "name": "brace",
+ "keyword": "BRACE",
+ "sources": {
+  "raw": "/tmp/claude-0/new/raw2.mp4"
+ },
+ "words": {
+  "raw": "/tmp/claude-0/br/brace.json"
+ },
+ "times": {
+  "raw": {
+   "0": [
+    0.0,
+    0.28
+   ],
+   "23": [
+    6.02,
+    7.06
+   ],
+   "25": [
+    7.66,
+    7.76
+   ],
+   "34": [
+    8.86,
+    9.3
+   ],
+   "35": [
+    11.06,
+    11.44
+   ],
+   "44": [
+    13.5,
+    13.9
+   ],
+   "45": [
+    14.36,
+    14.76
+   ],
+   "60": [
+    17.22,
+    17.62
+   ],
+   "61": [
+    17.78,
+    17.94
+   ],
+   "80": [
+    21.38,
+    21.56
+   ],
+   "81": [
+    22.64,
+    23.04
+   ],
+   "101": [
+    26.8,
+    27.16
+   ],
+   "103": [
+    27.92,
+    28.04
+   ],
+   "113": [
+    30.14,
+    30.34
+   ],
+   "114": [
+    31.34,
+    31.64
+   ],
+   "127": [
+    34.58,
+    34.82
+   ],
+   "128": [
+    35.1,
+    35.28
+   ],
+   "145": [
+    38.52,
+    38.88
+   ],
+   "146": [
+    39.4,
+    39.54
+   ],
+   "151": [
+    40.32,
+    40.6
+   ],
+   "154": [
+    43.1,
+    43.18
+   ],
+   "160": [
+    44.12,
+    44.38
+   ],
+   "161": [
+    46.0,
+    46.42
+   ],
+   "174": [
+    50.42,
+    51.12
+   ],
+   "176": [
+    52.0,
+    52.08
+   ],
+   "196": [
+    56.0,
+    56.52
+   ],
+   "197": [
+    57.12,
+    57.58
+   ],
+   "207": [
+    59.88,
+    60.2
+   ],
+   "208": [
+    71.5,
+    72.06
+   ],
+   "213": [
+    73.22,
+    73.7
+   ]
+  }
+ },
+ "fix": {
+  "raw": {
+   "25": "Today",
+   "43": "Valsalva",
+   "103": "",
+   "114": "You'll",
+   "128": "A",
+   "146": "You",
+   "154": "you",
+   "161": "If",
+   "176": "This",
+   "179": "kg.",
+   "180": "I'm",
+   "197": "When",
+   "192": "",
+   "211": "Follow",
+   "104": "Put"
+  }
+ },
+ "caption_keywords": "\\b(brace|bracing|core|cough|stomach|back|deadlift|Valsalva|360|185|180kg|250kg|120kg|hands)\\b",
+ "blocks": [
+  {
+   "src": "raw",
+   "keep": [
+    [
+     0,
+     23
+    ]
+   ],
+   "title": "120KG \u2192 250KG"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     25,
+     34
+    ]
+   ],
+   "title": "HOW TO BRACE PROPERLY"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     35,
+     44
+    ]
+   ],
+   "title": "THE VALSALVA MANEUVER"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     45,
+     60
+    ]
+   ],
+   "title": "PROTECT YOUR BACK"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     61,
+     80
+    ]
+   ],
+   "title": "THE 'PUNCH' CUE"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     81,
+     101
+    ],
+    [
+     103,
+     113
+    ]
+   ],
+   "title": "THE COUGH CUE"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     114,
+     127
+    ]
+   ],
+   "title": "FEEL IT TIGHTEN"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     128,
+     145
+    ],
+    [
+     146,
+     151
+    ],
+    [
+     154,
+     160
+    ]
+   ],
+   "title": "THE HAND CHECK"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     161,
+     174
+    ]
+   ],
+   "title": "360\u00b0 PRESSURE"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     176,
+     196
+    ]
+   ],
+   "title": "185KG, NO BELT"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     197,
+     207
+    ]
+   ],
+   "title": "BACK STAYS FLAT"
+  },
+  {
+   "src": "raw",
+   "t": [
+    65.8,
+    71.4
+   ],
+   "silent": true,
+   "card": "check"
+  },
+  {
+   "src": "raw",
+   "keep": [
+    [
+     208,
+     213
+    ]
+   ],
+   "title": ""
+  }
+ ],
+ "cards": {
+  "check": {
+   "tag": "THE BRACE CHECK",
+   "items": [
+    "Hands on your stomach",
+    "Stop a cough",
+    "Feel 360\u00b0 pressure",
+    "Then pull"
+   ]
+  }
+ },
+ "variants": {
+  "1": {
+   "sp": 1.04,
+   "mir": true,
+   "zoom": 1.04,
+   "eq": "eq=brightness=0.04:contrast=1.04:saturation=1.12",
+   "font": "DejaVu Serif",
+   "cap_y": 1210,
+   "acc": "D6336C",
+   "cold": null,
+   "bpm": 96,
+   "root": 53,
+   "hook": "You're bracing wrong\\N(most people are)",
+   "cta": "Comment \"BRACE\" for my free\\N180kg deadlift blueprint"
+  },
+  "2": {
+   "sp": 1.09,
+   "mir": false,
+   "zoom": 1.07,
+   "eq": "eq=brightness=0.0:contrast=1.08",
+   "font": "Liberation Sans",
+   "cap_y": 1150,
+   "acc": "0F9D8A",
+   "cold": [
+    68.0,
+    70.6
+   ],
+   "bpm": 102,
+   "root": 56,
+   "hook": "Forget the 'punch'\\Nbracing cue",
+   "cta": "Comment \"BRACE\" and I'll DM you\\Nmy 180kg deadlift blueprint"
+  },
+  "3": {
+   "sp": 1.06,
+   "mir": true,
+   "zoom": 1.02,
+   "eq": "eq=brightness=0.05:contrast=1.06:gamma_g=1.03",
+   "font": "DejaVu Sans",
+   "cap_y": 1250,
+   "acc": "2D5BE3",
+   "cold": null,
+   "bpm": 90,
+   "root": 51,
+   "hook": "The cough trick that\\Nprotects your back",
+   "cta": "Want the 180kg blueprint?\\NComment \"BRACE\""
+  },
+  "4": {
+   "sp": 1.11,
+   "mir": false,
+   "zoom": 1.05,
+   "eq": "eq=brightness=0.02:contrast=1.1:saturation=1.05",
+   "font": "Liberation Serif",
+   "cap_y": 1190,
+   "acc": "C2410C",
+   "cold": null,
+   "bpm": 108,
+   "root": 49,
+   "hook": "How to brace for\\Na 185kg beltless pull",
+   "cta": "Comment \"BRACE\" and the 180kg\\Nblueprint is yours"
+  },
+  "5": {
+   "sp": 1.05,
+   "mir": true,
+   "zoom": 1.08,
+   "eq": "eq=brightness=0.03:contrast=1.05:saturation=1.15",
+   "font": "DejaVu Sans",
+   "cap_y": 1230,
+   "acc": "6D28D9",
+   "cold": [
+    68.0,
+    70.6
+   ],
+   "bpm": 94,
+   "root": 54,
+   "hook": "Test your brace\\Nin 5 seconds",
+   "cta": "Stuck under 180kg?\\NComment \"BRACE\""
+  }
+ }
+}

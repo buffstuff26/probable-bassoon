@@ -1,0 +1,65 @@
+{
+ "name": "bulldog_grip",
+ "keyword": "BENCH",
+ "source": "/tmp/claude-0/mc/4c96901513b14907.mp4",
+ "source_url": "https://static.metricool.com/video/6556374/202611/4c96901513b14907.mp4",
+ "title_until": 11.2,
+ "cover_box": [
+  20,
+  190,
+  1060,
+  450
+ ],
+ "variants": {
+  "1": {
+   "start": 0.0,
+   "sp": 1.05,
+   "zoom": 1.03,
+   "eq": "eq=brightness=0.04:contrast=1.05:saturation=1.1",
+   "hook": "Stop bending your\\Nwrists on bench",
+   "cta": "Comment \"BENCH\" for my free\\N100kg bench blueprint",
+   "acc": "E04038",
+   "font": "DejaVu Sans"
+  },
+  "2": {
+   "start": 4.0,
+   "sp": 1.1,
+   "zoom": 1.0,
+   "eq": "eq=brightness=0.02:contrast=1.08:saturation=1.0",
+   "hook": "The strongest grip\\Nin the bench press",
+   "cta": "Comment \"BENCH\" and I'll DM you\\Nmy 100kg bench blueprint",
+   "acc": "1E6BFF",
+   "font": "Liberation Sans"
+  },
+  "3": {
+   "start": 0.0,
+   "sp": 1.08,
+   "zoom": 1.05,
+   "eq": "eq=brightness=0.05:contrast=1.04:gamma_r=1.03",
+   "hook": "Your grip is costing\\Nyou kilos on bench",
+   "cta": "Want my 100kg bench blueprint?\\NComment \"BENCH\"",
+   "acc": "1FA25A",
+   "font": "DejaVu Sans"
+  },
+  "4": {
+   "start": 4.0,
+   "sp": 1.06,
+   "zoom": 1.04,
+   "eq": "eq=brightness=0.03:contrast=1.07:saturation=1.15",
+   "hook": "Try the bulldog grip\\Non your next bench day",
+   "cta": "Comment \"BENCH\" and the 100kg\\Nblueprint is yours",
+   "acc": "F08214",
+   "font": "Liberation Sans"
+  },
+  "5": {
+   "start": 0.0,
+   "sp": 1.12,
+   "zoom": 1.02,
+   "eq": "eq=brightness=0.01:contrast=1.1:saturation=1.05:gamma_b=1.04",
+   "hook": "Why powerlifters\\Ngrip the bar like this",
+   "cta": "Stuck under 100kg?\\NComment \"BENCH\"",
+   "acc": "7A4DFF",
+   "font": "DejaVu Sans"
+  }
+ }
+}
