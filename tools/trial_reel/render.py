@@ -89,6 +89,14 @@ def build_timeline(v):
         src = blk["src"]
         if blk.get("silent"):
             tl.append((src, blk["t"][0], blk["t"][1], bi, True)); continue
+        if blk.get("t"):   # keep this stretch intact (no pause removal), captions from the words inside it
+            t0, t1 = blk["t"]; fx = EDL.get("fix", {}).get(src, {})
+            tl.append((src, t0, t1, bi, False))
+            for k, (ws, we, wt) in enumerate(W[src]):
+                if t0 <= ws < t1:
+                    t = fx.get(str(k), wt)
+                    if t: caps.append((src, ws, min(we, t1), t, bi))
+            continue
         fx = EDL.get("fix", {}).get(src, {})
         tf = EDL.get("times", {}).get(src, {})
         for i, j in blk["keep"]:
@@ -158,8 +166,18 @@ def build(n):
         # frame-exact length + PCM audio, so 30+ joins never drift out of sync
         nf = max(1, round((b - a) * 30)); du = nf / 30
         p = f"{d}/p{k:03d}.mkv"
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-i", EDL["sources"][src], "-t", f"{du + 0.2:.3f}",
-             "-map", "0:v:0", "-map", "0:a:0", "-vf", vf + ",fps=30", "-frames:v", str(nf),
+        # a block may take its picture from another clip ("video": {"src", "start"}): voice-over on b-roll
+        ov_v = EDL["blocks"][bi].get("video") if bi >= 0 else None
+        if ov_v:
+            first_a = min(x[1] for x in tl if x[3] == bi)
+            vin = ["-ss", f"{ov_v['start'] + (a - first_a):.3f}", "-t", f"{du + 0.2:.3f}", "-i", EDL["sources"][ov_v["src"]],
+                   "-ss", f"{a:.3f}", "-t", f"{du + 0.2:.3f}", "-i", EDL["sources"][src]]
+            amap = "1:a:0"
+        else:
+            vin = ["-ss", f"{a:.3f}", "-t", f"{du + 0.2:.3f}", "-i", EDL["sources"][src]]
+            amap = "0:a:0"
+        run(["ffmpeg", "-v", "error", "-y"] + vin + [
+             "-map", "0:v:0", "-map", amap, "-vf", vf + ",fps=30", "-frames:v", str(nf),
              "-af", f"aresample=48000,apad,atrim=0:{du:.4f},afade=t=in:d=0.008,afade=t=out:st={max(0, du - 0.012):.4f}:d=0.012",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-threads", "2", "-c:a", "pcm_s16le", p])
         mp.append((src, a, b, out_t, bi, silent)); out_t += du; lst.append(f"file '{p}'")

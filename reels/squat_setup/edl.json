@@ -1,0 +1,320 @@
+{
+ "name": "squat_setup",
+ "keyword": "SQUAT",
+ "sources": {
+  "a01": "/tmp/claude-0/sqa/v/a01.bin",
+  "a02": "/tmp/claude-0/sqa/v/a02.bin",
+  "a05": "/tmp/claude-0/sqa/v/a05.bin",
+  "a06": "/tmp/claude-0/sqa/v/a06.bin",
+  "a08": "/tmp/claude-0/sqa/v/a08.bin",
+  "a11": "/tmp/claude-0/sqa/v/a11.bin",
+  "a13": "/tmp/claude-0/sqa/v/a13.bin",
+  "a18": "/tmp/claude-0/sqa/v/a18.bin",
+  "a19": "/tmp/claude-0/sqa/v/a19.bin",
+  "a10": "/tmp/claude-0/sqa/v/a10.bin"
+ },
+ "words": {
+  "a01": "/tmp/claude-0/sqa/a01.json",
+  "a02": "/tmp/claude-0/sqa/a02.json",
+  "a05": "/tmp/claude-0/sqa/a05.json",
+  "a06": "/tmp/claude-0/sqa/a06.json",
+  "a08": "/tmp/claude-0/sqa/a08.json",
+  "a11": "/tmp/claude-0/sqa/a11.json",
+  "a13": "/tmp/claude-0/sqa/a13.json",
+  "a18": "/tmp/claude-0/sqa/a18.json",
+  "a19": "/tmp/claude-0/sqa/a19.json"
+ },
+ "times": {},
+ "fix": {
+  "a08": {
+   "3": "walkout.",
+   "60": "brace",
+   "49": "Step",
+   "58": "Step",
+   "75": "Step"
+  },
+  "a19": {
+   "15": "J-hooks.",
+   "16": ""
+  }
+ },
+ "caption_keywords": "\\b(grip|bar|feet|walkout|chin|brace|core|ribs|pelvis|hip|knee|knees|upper back|rack|squat|ceiling)\\b",
+ "blocks": [
+  {
+   "src": "a02",
+   "keep": [
+    [
+     0,
+     19
+    ]
+   ],
+   "title": ""
+  },
+  {
+   "src": "a05",
+   "keep": [
+    [
+     5,
+     25
+    ]
+   ],
+   "title": "STEP 1: GRIP WIDTH"
+  },
+  {
+   "src": "a06",
+   "keep": [
+    [
+     0,
+     13
+    ]
+   ],
+   "title": "STEP 2: FEET UNDER THE BAR"
+  },
+  {
+   "src": "a08",
+   "keep": [
+    [
+     0,
+     26
+    ]
+   ],
+   "title": "STEP 3: THE WALKOUT"
+  },
+  {
+   "src": "a08",
+   "keep": [
+    [
+     49,
+     57
+    ]
+   ],
+   "title": "STEP 4: HEAD POSITION"
+  },
+  {
+   "src": "a08",
+   "keep": [
+    [
+     58,
+     67
+    ]
+   ],
+   "title": "STEP 5: THE BRACE"
+  },
+  {
+   "src": "a08",
+   "keep": [
+    [
+     75,
+     87
+    ]
+   ],
+   "title": "STEP 6: FULL DEPTH"
+  },
+  {
+   "src": "a11",
+   "t": [
+    27.0,
+    30.5
+   ],
+   "silent": true
+  },
+  {
+   "src": "a18",
+   "keep": [
+    [
+     0,
+     14
+    ]
+   ],
+   "title": "STEP 7: STAND BACK UP",
+   "video": {
+    "src": "a10",
+    "start": 20.5
+   }
+  },
+  {
+   "src": "a19",
+   "keep": [
+    [
+     0,
+     16
+    ]
+   ],
+   "title": "STEP 8: THE RE-RACK",
+   "video": {
+    "src": "a10",
+    "start": 25.0
+   }
+  },
+  {
+   "src": "a13",
+   "t": [
+    36.0,
+    42.3
+   ],
+   "silent": true
+  },
+  {
+   "src": "a01",
+   "keep": [
+    [
+     2,
+     4
+    ]
+   ],
+   "title": ""
+  }
+ ],
+ "cards": {},
+ "variants": {
+  "1": {
+   "sp": 1.05,
+   "mir": false,
+   "zoom": 1.0,
+   "eq": "eq=brightness=0.03:contrast=1.05:saturation=1.08",
+   "font": "DejaVu Sans",
+   "cap_y": 1180,
+   "acc": "E04038",
+   "cold": null,
+   "bpm": 86,
+   "root": 47,
+   "hook": "The only squat checklist\\Nyou'll ever need",
+   "cta": "Comment \"SQUAT\" for my free\\N140kg squat blueprint"
+  },
+  "2": {
+   "sp": 1.1,
+   "mir": true,
+   "zoom": 1.04,
+   "eq": "eq=brightness=0.05:contrast=1.07:gamma_r=1.03",
+   "font": "Liberation Sans",
+   "cap_y": 1240,
+   "acc": "1E6BFF",
+   "cold": null,
+   "bpm": 89,
+   "root": 48,
+   "hook": "8 steps to a\\Nbetter squat",
+   "cta": "Comment \"SQUAT\" and I'll send you\\Nmy 140kg squat blueprint"
+  },
+  "3": {
+   "sp": 1.07,
+   "mir": false,
+   "zoom": 1.06,
+   "eq": "eq=brightness=0.02:contrast=1.09:saturation=0.97",
+   "font": "DejaVu Serif",
+   "cap_y": 1150,
+   "acc": "1FA25A",
+   "cold": [
+    36.5,
+    38.5
+   ],
+   "bpm": 92,
+   "root": 49,
+   "hook": "Stop guessing your\\Nsquat setup",
+   "cta": "Want my 140kg squat blueprint?\\NComment \"SQUAT\""
+  },
+  "4": {
+   "sp": 1.12,
+   "mir": true,
+   "zoom": 1.02,
+   "eq": "eq=brightness=0.06:contrast=1.03:saturation=1.15:gamma_b=1.04",
+   "font": "Liberation Serif",
+   "cap_y": 1210,
+   "acc": "F08214",
+   "cold": null,
+   "bpm": 95,
+   "root": 50,
+   "hook": "My squat setup,\\Nstep by step",
+   "cta": "Comment \"SQUAT\" and the 140kg\\Nblueprint is yours"
+  },
+  "5": {
+   "sp": 1.04,
+   "mir": false,
+   "zoom": 1.08,
+   "eq": "eq=brightness=0.01:contrast=1.06:saturation=1.1",
+   "font": "DejaVu Sans",
+   "cap_y": 1260,
+   "acc": "7A4DFF",
+   "cold": null,
+   "bpm": 98,
+   "root": 51,
+   "hook": "Save this before\\Nyour next leg day",
+   "cta": "Stuck under 140kg?\\NComment \"SQUAT\""
+  },
+  "6": {
+   "sp": 1.09,
+   "mir": true,
+   "zoom": 1.0,
+   "eq": "eq=brightness=0.03:contrast=1.05:saturation=1.08",
+   "font": "Liberation Sans",
+   "cap_y": 1180,
+   "acc": "D6336C",
+   "cold": [
+    36.5,
+    38.5
+   ],
+   "bpm": 101,
+   "root": 52,
+   "hook": "The squat setup\\Nnobody teaches you",
+   "cta": "Comment \"SQUAT\" for my free\\N140kg squat blueprint"
+  },
+  "7": {
+   "sp": 1.06,
+   "mir": false,
+   "zoom": 1.04,
+   "eq": "eq=brightness=0.05:contrast=1.07:gamma_r=1.03",
+   "font": "DejaVu Serif",
+   "cap_y": 1240,
+   "acc": "0F9D8A",
+   "cold": null,
+   "bpm": 104,
+   "root": 53,
+   "hook": "Fix your squat\\Nin 8 steps",
+   "cta": "Comment \"SQUAT\" and I'll send you\\Nmy 140kg squat blueprint"
+  },
+  "8": {
+   "sp": 1.11,
+   "mir": true,
+   "zoom": 1.06,
+   "eq": "eq=brightness=0.02:contrast=1.09:saturation=0.97",
+   "font": "Liberation Serif",
+   "cap_y": 1150,
+   "acc": "2D5BE3",
+   "cold": null,
+   "bpm": 107,
+   "root": 54,
+   "hook": "How I set up\\Nevery squat",
+   "cta": "Want my 140kg squat blueprint?\\NComment \"SQUAT\""
+  },
+  "9": {
+   "sp": 1.08,
+   "mir": false,
+   "zoom": 1.02,
+   "eq": "eq=brightness=0.06:contrast=1.03:saturation=1.15:gamma_b=1.04",
+   "font": "DejaVu Sans",
+   "cap_y": 1210,
+   "acc": "C2410C",
+   "cold": [
+    36.5,
+    38.5
+   ],
+   "bpm": 110,
+   "root": 55,
+   "hook": "Squat like this\\Nfrom today",
+   "cta": "Comment \"SQUAT\" and the 140kg\\Nblueprint is yours"
+  },
+  "10": {
+   "sp": 1.1,
+   "mir": true,
+   "zoom": 1.08,
+   "eq": "eq=brightness=0.01:contrast=1.06:saturation=1.1",
+   "font": "Liberation Sans",
+   "cap_y": 1260,
+   "acc": "6D28D9",
+   "cold": null,
+   "bpm": 113,
+   "root": 56,
+   "hook": "Every rep starts\\Nwith this setup",
+   "cta": "Stuck under 140kg?\\NComment \"SQUAT\""
+  }
+ }
+}

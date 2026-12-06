@@ -1,0 +1,176 @@
+{
+ "name": "squat_warmup",
+ "keyword": "SQUAT",
+ "sources": {
+  "b2": "/tmp/claude-0/sqb/v/b2.bin"
+ },
+ "words": {
+  "b2": "/tmp/claude-0/sqb/b2.json"
+ },
+ "times": {},
+ "fix": {
+  "b2": {
+   "5": "",
+   "4": "167.5",
+   "11": "",
+   "12": "",
+   "13": "",
+   "14": "",
+   "15": "Just"
+  }
+ },
+ "caption_keywords": "\\b(167.5|squat|triple)\\b",
+ "blocks": [
+  {
+   "src": "b2",
+   "t": [
+    0.0,
+    32.4
+   ],
+   "title": ""
+  }
+ ],
+ "cards": {},
+ "variants": {
+  "1": {
+   "sp": 1.06,
+   "mir": true,
+   "zoom": 1.03,
+   "eq": "eq=brightness=0.03:contrast=1.05:saturation=1.08",
+   "font": "Liberation Sans",
+   "cap_y": 1180,
+   "acc": "F08214",
+   "cold": null,
+   "bpm": 96,
+   "root": 50,
+   "hook": "I squat over 200kg.\\NThis is how I warm up",
+   "cta": "Comment \"SQUAT\" for my free\\N140kg squat blueprint"
+  },
+  "2": {
+   "sp": 1.1,
+   "mir": false,
+   "zoom": 1.0,
+   "eq": "eq=brightness=0.05:contrast=1.07:gamma_r=1.03",
+   "font": "DejaVu Serif",
+   "cap_y": 1240,
+   "acc": "7A4DFF",
+   "cold": null,
+   "bpm": 99,
+   "root": 51,
+   "hook": "How I warm up for\\Na 167.5kg triple",
+   "cta": "Comment \"SQUAT\" and I'll send you\\Nmy 140kg squat blueprint"
+  },
+  "3": {
+   "sp": 1.04,
+   "mir": true,
+   "zoom": 1.06,
+   "eq": "eq=brightness=0.02:contrast=1.09:saturation=0.97",
+   "font": "Liberation Serif",
+   "cap_y": 1150,
+   "acc": "D6336C",
+   "cold": null,
+   "bpm": 102,
+   "root": 52,
+   "hook": "My exact squat\\Nwarm-up",
+   "cta": "Want my 140kg squat blueprint?\\NComment \"SQUAT\""
+  },
+  "4": {
+   "sp": 1.12,
+   "mir": false,
+   "zoom": 1.04,
+   "eq": "eq=brightness=0.06:contrast=1.03:saturation=1.15:gamma_b=1.04",
+   "font": "DejaVu Sans",
+   "cap_y": 1210,
+   "acc": "0F9D8A",
+   "cold": null,
+   "bpm": 105,
+   "root": 53,
+   "hook": "Warm up like this\\Nbefore heavy squats",
+   "cta": "Comment \"SQUAT\" and the 140kg\\Nblueprint is yours"
+  },
+  "5": {
+   "sp": 1.08,
+   "mir": true,
+   "zoom": 1.08,
+   "eq": "eq=brightness=0.01:contrast=1.06:saturation=1.1",
+   "font": "Liberation Sans",
+   "cap_y": 1260,
+   "acc": "2D5BE3",
+   "cold": null,
+   "bpm": 108,
+   "root": 54,
+   "hook": "Stop skipping your\\Nsquat warm-up",
+   "cta": "Stuck under 140kg?\\NComment \"SQUAT\""
+  },
+  "6": {
+   "sp": 1.05,
+   "mir": false,
+   "zoom": 1.03,
+   "eq": "eq=brightness=0.03:contrast=1.05:saturation=1.08",
+   "font": "DejaVu Serif",
+   "cap_y": 1180,
+   "acc": "C2410C",
+   "cold": null,
+   "bpm": 111,
+   "root": 55,
+   "hook": "From empty bar\\Nto 167.5kg",
+   "cta": "Comment \"SQUAT\" for my free\\N140kg squat blueprint"
+  },
+  "7": {
+   "sp": 1.11,
+   "mir": true,
+   "zoom": 1.0,
+   "eq": "eq=brightness=0.05:contrast=1.07:gamma_r=1.03",
+   "font": "Liberation Serif",
+   "cap_y": 1240,
+   "acc": "6D28D9",
+   "cold": null,
+   "bpm": 114,
+   "root": 56,
+   "hook": "The warm-up behind\\Nmy 200kg squat",
+   "cta": "Comment \"SQUAT\" and I'll send you\\Nmy 140kg squat blueprint"
+  },
+  "8": {
+   "sp": 1.07,
+   "mir": false,
+   "zoom": 1.06,
+   "eq": "eq=brightness=0.02:contrast=1.09:saturation=0.97",
+   "font": "DejaVu Sans",
+   "cap_y": 1150,
+   "acc": "E04038",
+   "cold": null,
+   "bpm": 117,
+   "root": 57,
+   "hook": "Steal my squat\\Nwarm-up",
+   "cta": "Want my 140kg squat blueprint?\\NComment \"SQUAT\""
+  },
+  "9": {
+   "sp": 1.09,
+   "mir": true,
+   "zoom": 1.04,
+   "eq": "eq=brightness=0.06:contrast=1.03:saturation=1.15:gamma_b=1.04",
+   "font": "Liberation Sans",
+   "cap_y": 1210,
+   "acc": "1E6BFF",
+   "cold": null,
+   "bpm": 120,
+   "root": 58,
+   "hook": "Heavy squat day:\\Nwarm up with me",
+   "cta": "Comment \"SQUAT\" and the 140kg\\Nblueprint is yours"
+  },
+  "10": {
+   "sp": 1.1,
+   "mir": false,
+   "zoom": 1.08,
+   "eq": "eq=brightness=0.01:contrast=1.06:saturation=1.1",
+   "font": "DejaVu Serif",
+   "cap_y": 1260,
+   "acc": "1FA25A",
+   "cold": null,
+   "bpm": 123,
+   "root": 59,
+   "hook": "Your squat warm-up\\Nis too short",
+   "cta": "Stuck under 140kg?\\NComment \"SQUAT\""
+  }
+ }
+}
