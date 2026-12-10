@@ -66,5 +66,15 @@ Existing slots: BRACE 10:07, DEADLIFT 11:07, SLACK PULL 18:07, BENCH 20:07.
 - ManyChat has no connector here: tell the user to add a comment-keyword automation for <KEYWORD> that DMs the
   blueprint link (or run this from a session on their laptop with the browser).
 
+## 6b. Data loop (from study/trial-reels-maxing.md)
+- Pull reels with `getAnalyticsDataByMetrics` (IGRE02 date, IGRE03 caption, IGRE23 views, IGRE07 comments,
+  IGRE24 avg watch, IGRE30 skip rate) for the last 30 days.
+- Rank keyword reels ≥24 h old by comments, then comments per 1K views, then skip rate (lower = better hook).
+  Never rank by views alone: memes get views but no comments.
+- Winner of each series → tell the user to "Share with everyone" in the IG app. <100 views after 24 h → re-post the
+  same file with a new hook. Remix proven winners (≥50 comments) into 10–20 hook-only trials via `remix.py`
+  (change only the first 3 s; small speed/tint changes).
+- Cadence: aim for 2–3 trials/day across series, not one every 5 days.
+
 ## 7. Report
 Table of the 5 videos (length, hook, CTA time) with Metricool dates/times, anything not verified.
