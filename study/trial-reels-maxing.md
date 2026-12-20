@@ -64,3 +64,18 @@ Meme reels (cat 411K, "issue" 648K) get huge views but only 0.2–0.6 comments p
    - Hook with the lowest skip rate → reuse it as the spoken hook in the next shoot.
 4. **ManyChat:** add a follow-gate ("follow first, then I'll send it") to BENCH, BULLDOG, SLACK PULL, BRACE, DEADLIFT and SQUAT.
 5. **Shoot more bench content.** Episode 2, 3… of "60 → 140kg bench" continues your best-performing series.
+
+## Update: "New Rules of Trial Reels 2027" (@ashharrisprod carousel)
+Some of the advice above (hook-only variants, re-posting the same file) is now risky. New rules:
+- **Copies get killed**: ~30% of near-duplicates are capped/flagged; median views on copies fell 532 → 9.
+- **<30% shared footage** between versions; change the body, not just the hook. Reuse <9 s of a 30 s reel.
+- **Unique caption every time**: 93% pass vs 62% for copied captions.
+- **Shorter wins**: <15 s passes 97%, <30 s 95%. All current reels are 30–89 s.
+- **Spacing**: ≥3 h between versions, most different cut first, up to 30 trials/day.
+- **Winners**: keep in trials while +25%/day; retest after 60 days with a fresh caption.
+- **Stalls at 0**: pause 24 h.
+- **Shoot for it**: 4–5 hooks plus spare takes and cutaways per topic.
+
+Implemented: `render.py` variants accept `use:[block indices]` for different bodies; `tools/trial_reel/overlap.py`
+measures shared footage between rendered variants (current brace v1–v3: 46–100% shared, so they break the rule).
+Captions in the Metricool queue were de-duplicated on 20 Dec 2026.

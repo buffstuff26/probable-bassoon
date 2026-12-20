@@ -71,10 +71,22 @@ Existing slots: BRACE 10:07, DEADLIFT 11:07, SLACK PULL 18:07, BENCH 20:07.
   IGRE24 avg watch, IGRE30 skip rate) for the last 30 days.
 - Rank keyword reels ≥24 h old by comments, then comments per 1K views, then skip rate (lower = better hook).
   Never rank by views alone: memes get views but no comments.
-- Winner of each series → tell the user to "Share with everyone" in the IG app. <100 views after 24 h → re-post the
-  same file with a new hook. Remix proven winners (≥50 comments) into 10–20 hook-only trials via `remix.py`
-  (change only the first 3 s; small speed/tint changes).
-- Cadence: aim for 2–3 trials/day across series, not one every 5 days.
+- Winner of each series → tell the user to "Share with everyone" in the IG app. Keep a winner in trials while it
+  still gains >25% views/day. 0 views after 24 h → pause that video 24 h, then re-post as a *new cut* with a new caption.
+- Remix proven winners (≥50 comments) into new variants: a different body, not just a new hook (see 6c).
+  Retest a winner after 60 days with a fresh caption.
+- Cadence: 2–3 trials/day across series (up to 30/day allowed), ≥3 h between versions of the same video.
+
+## 6c. Variant rules (2027, from study/trial-reels-maxing.md)
+IG now caps or flags near-duplicates (median views on copies fell 532 → 9). For every variant set:
+- **Different body**: give each variant its own `use:[block indices]` in edl.json (subset/reorder). Film 4–5 hooks
+  plus spare takes/cutaways so there is material to swap.
+- **Check overlap**: `python3 tools/trial_reel/overlap.py out/*.mp4` must report every pair ≤30% shared footage
+  (exit 0). Reuse <9 s of a 30 s reel.
+- **Short**: aim <30 s (95% pass), ideally <15 s (97%). overlap.py warns on longer cuts.
+- **Unique caption every post**, including the opening line and CTA wording (93% vs 62% pass). Keep the keyword,
+  rewrite everything around it. Never copy a caption from an earlier post.
+- **Order**: post the most different cut first.
 
 ## 7. Report
 Table of the 5 videos (length, hook, CTA time) with Metricool dates/times, anything not verified.

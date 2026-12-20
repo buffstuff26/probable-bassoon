@@ -11,7 +11,8 @@ EDL format (see reels/*/edl.json):
                {"src": name, "t": [a, b], "silent": true, "card": "list"}   b-roll / demo, no captions
   cards:     {"list": {"tag": "...", "items": [...]}}
   hook_words / cta: per-variant text lives in "variants"
-  variants:  {"1": {sp, mir, zoom, eq, font, cap_y, acc, hook, cta, cold:[a,b]|null, bpm, root}, ...}
+  variants:  {"1": {sp, mir, zoom, eq, font, cap_y, acc, hook, cta, cold:[a,b]|null, bpm, root,
+                    use:[block indices]  (optional: this variant's body, subset/reorder of blocks)}, ...}
   caption_keywords: regex of words to upper-case + highlight
 Cuts snap to the quietest 10 ms frame near each word edge and every internal pause
 longer than 0.28 s is closed up, so no dead air is left between words.
@@ -85,8 +86,10 @@ def build_timeline(v):
     if v.get("cold"):
         tl.append((EDL["blocks"][[i for i, b in enumerate(EDL["blocks"]) if b.get("silent")][0]]["src"],
                    v["cold"][0], v["cold"][1], -1, True))
-    for bi, blk in enumerate(EDL["blocks"]):
-        src = blk["src"]
+    # "use": this variant's own body: block indices in play order (subset and/or reordered).
+    # Different bodies per variant keep shared footage under 30% (see overlap.py).
+    for bi in v.get("use", range(len(EDL["blocks"]))):
+        blk = EDL["blocks"][bi]; src = blk["src"]
         if blk.get("silent"):
             tl.append((src, blk["t"][0], blk["t"][1], bi, True)); continue
         if blk.get("t"):   # keep this stretch intact (no pause removal), captions from the words inside it
