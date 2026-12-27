@@ -8,7 +8,7 @@ import onnxruntime as ort
 
 URL = "https://huggingface.co/Xenova/wav2vec2-base-960h/resolve/main/onnx/model_quantized.onnx"
 CACHE = os.path.expanduser("~/.cache/trial_reel"); MODEL = f"{CACHE}/wav2vec2-base-960h-q8.onnx"
-VOCAB = {c: i for i, c in enumerate("|ETAOINHSRDLUMWCFGYPBVK'XJQZ", 4)}
+VOCAB = {c: i for i, c in enumerate("|ETAONIHSRDLUMWCFGYPBVK'XJQZ", 4)}
 SR, STEP = 16000, 320            # model emits one frame per 20 ms
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()

@@ -18,6 +18,10 @@ labels, a boxed hook and a zoom punch when nothing has changed for 3 s. Extra ke
   popups:    [{"file": path, "src": name, "word": i, "to": j, "y": 330, "w": 760, "tilt": -2, "full": false}, ...]
              image or video shown from the start of word i to the end of word j; "full" covers the whole frame
   music:     path to a song (also allowed per variant); without it a simple beat is synthesised
+  caption:   {"lower": true, "y": 1498, "size": 100, "outline": 6} = small lowercase captions (Bulldog-reel look)
+  overlays:  [{"file": png or mov with alpha, "block": i, "offset": 0, "dur": 2.8, "x": 0, "y": 0}, ...] ready-made
+             titles/CTAs placed at a block's start; assets/ has the Bulldog-reel title and CTA
+  music: false = voice only; level: true = same voice loudness in every clip; empty hook/cta = none
   max_gap, air, hook_end, label_time: override the pause length that gets cut, the air kept, title timings
 After rendering it lists any stretch longer than 3 s where nothing on screen changes.
 Cuts snap to the quietest 10 ms frame near each word edge and every internal pause
@@ -229,6 +233,12 @@ def build(n):
     v = EDL["variants"][str(n)]; sp = v["sp"]
     d = f"{WORK}/v{n}"; os.makedirs(d, exist_ok=True); moves = []
     tl, caps = build_timeline(v)
+    gains = {}
+    if EDL.get("level"):    # bring the voice in every block to the same loudness; quiet down b-roll noise
+        for bi in {x[3] for x in tl}:
+            db = np.concatenate([envelope(x[0])[0][int(x[1] / HOP):int(x[2] / HOP)] for x in tl if x[3] == bi])
+            top = np.percentile(db, 80)
+            gains[bi] = float(np.clip(-17 - top, -20, 26)) if not EDL["blocks"][bi].get("silent") else float(np.clip(-34 - top, -30, 6))
     # ---- stage 1: cut pieces (punch-in zoom alternates per block to hide jump cuts)
     mp, out_t, lst = [], 0.0, []
     zoomed, changed, prev = False, 0.0, None      # clean style: when did the picture last change
@@ -255,7 +265,7 @@ def build(n):
             amap = "0:a:0"
         run(["ffmpeg", "-v", "error", "-y"] + vin + [
              "-map", "0:v:0", "-map", amap, "-vf", vf + ",fps=30", "-frames:v", str(nf),
-             "-af", f"aresample=48000,apad,atrim=0:{du:.4f},afade=t=in:d=0.008,afade=t=out:st={max(0, du - 0.012):.4f}:d=0.012",
+             "-af", f"aresample=48000,{f'volume={gains[bi]:.2f}dB,alimiter=limit=0.85:level=0:latency=1,' if bi in gains else ''}apad,atrim=0:{du:.4f},afade=t=in:d=0.008,afade=t=out:st={max(0, du - 0.012):.4f}:d=0.012",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-threads", "2", "-c:a", "pcm_s16le", p])
         if CLEAN and changed == out_t: moves.append(out_t / sp)
         mp.append((src, a, b, out_t, bi, silent)); out_t += du; lst.append(f"file '{p}'")
@@ -285,6 +295,7 @@ WrapStyle: 2
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
 Style: Cap,{fn},60,&H00FFFFFF,&H000000FF,&H64000000,&H64000000,-1,0,0,0,100,100,0,0,3,10,0,5,60,60,0,1
 Style: Clean,Montserrat Reel,105,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,8,2,5,40,40,0,1
+Style: Low,Montserrat Reel Heavy,{EDL.get("caption", {}).get("size", 100)},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{EDL.get("caption", {}).get("outline", 6)},0,5,40,40,0,1
 Style: Hook,{fn},74,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,7,3,8,70,70,250,1
 Style: Title,{fn},50,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,5,2,8,70,70,270,1
 Style: CTA,{fn},48,&H00FFFFFF,&H000000FF,{hl[:-1]},&H00000000,-1,0,0,0,100,100,0,0,3,18,0,2,60,60,330,1
@@ -302,16 +313,22 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         if e - s > 0.6:
             ev.append(f"Dialogue: 2,{ass_t(s)},{ass_t(e)},Title,,0,0,0,,{{\\fad(150,150)}}{blk['title']}")
     kw = re.compile(EDL.get("caption_keywords") or r"(?!)", re.I)
-    chunks, cur = [], []
+    chunks, cur = [], []; low = CLEAN and EDL.get("caption", {}).get("lower")
     for c in caps:
         t = o(c[0], c[1])
         if t is None: continue
         if cur and (c[4] != cur[-1][3] or t - cur[-1][1] > 0.4):   # never bridge a block change or a pause
             chunks.append(cur); cur = []
         cur.append((t, o(c[0], c[2]) or t + 0.2, c[3], c[4]))
-        if len(cur) >= (3 if CLEAN else 4) or c[3][-1] in (".?!" if CLEAN else ".?!,"):
+        if (len(cur) >= (3 if CLEAN else 4) and not low) or c[3][-1] in (".?!" if CLEAN and not low else ".?!,"):
             chunks.append(cur); cur = []
     if cur: chunks.append(cur)
+    if low:     # split each phrase into even groups of 2-3 words, so no word is left alone
+        out = []
+        for ph in chunks:
+            n3 = -(-len(ph) // 3); q = [len(ph) // n3 + (x < len(ph) % n3) for x in range(n3)]
+            for m_ in q: out.append(ph[:m_]); ph = ph[m_:]
+        chunks = out
     for k, ch in enumerate(chunks):
         s, e = ch[0][0], ch[-1][1] + 0.1
         if k + 1 < len(chunks): e = min(e, chunks[k + 1][0][0] - 0.01)
@@ -320,6 +337,12 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         if CLEAN:
             nxt = chunks[k + 1][0][0] - 0.02 if k + 1 < len(chunks) else total
             e = min(max(e, nxt), s + 2.0, nxt)          # hold until the next cue, never more than 2 s
+            if low:
+                cp = EDL["caption"]; txt = re.sub(r"[.,?!](?=\s|$)", "", txt).lower()
+                txt = re.sub(r"\bi(?=\b|')", "I", txt).replace("rpe", "RPE")
+                fs = cp.get("size", 100); wd = ImageFont.truetype(f"{FONTS}/Montserrat-800.ttf", 100).getlength(txt) * fs / 162
+                if wd > 960: fs = int(fs * 960 / wd)
+                ev.append(f"Dialogue: 1,{ass_t(s)},{ass_t(e)},Low,,0,0,0,,{{\\fs{fs}\\pos(540,{cp.get('y', 1498)})}}{txt}"); continue
             txt = txt.rstrip(".,").upper(); fs = 105
             wd = ImageFont.truetype(f"{FONTS}/Montserrat-700.ttf", 86).getlength(txt)
             if wd > 960: fs = int(fs * 960 / wd)
@@ -340,10 +363,14 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         for q, p in enumerate(EDL.get("popups", [])):
             w0, w1 = (json.load(open(EDL["words"][p["src"]]))[p[k]] for k in ("word", "to"))
             s, e = o(p["src"], w0[0]), o(p["src"], w1[1])
+            if e is not None: e = min(e + p.get("tail", 0), total)
             if s is None or e is None or e <= s: sys.exit(f"popup {q}: its words are not in the cut")
             mov = f"{d}/pop{q}.mov"; popup(mov, p, e - s)
             clips.append((mov, s, e, "(W-w)/2" if "x" not in p else str(p["x"]), 0 if p.get("full") else p.get("y", 330))); moves.extend([s, e])
-            if not p.get("full") and s < c1 and e > c0: print(f"  ! popup {q} ({s:.1f}-{e:.1f}s) overlaps the CTA box; move or shorten it")
+            if not p.get("full") and v.get("cta") and s < c1 and e > c0: print(f"  ! popup {q} ({s:.1f}-{e:.1f}s) overlaps the CTA box; move or shorten it")
+        for q in v.get("overlays", EDL.get("overlays", [])):
+            s = block_span(q["block"])[0] + q.get("offset", 0)
+            clips.append((q["file"], s, s + q["dur"], str(q.get("x", 0)), q.get("y", 0))); moves.extend([s, s + q["dur"]])
         # full-screen clips go under the labels, framed ones too
         first_label = True
         for bi, blk in enumerate(EDL["blocks"]):
@@ -352,15 +379,17 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
                 if s < hook_end: s = hook_end + 0.05
                 if e - s > 0.5: tag(f"label{bi}", blk["title"], 76, (255, 255, 255), (24, 24, 24), s, e, 440, 3 if bi % 2 else -3)
                 first_label = False
-        tag("hook", v["hook"], 70, (0, 0, 0), (255, 255, 255), 0, hook_end, 200)
-        tag("cta", v["cta"], 60, (255, 255, 255), tuple(int(acc[i:i + 2], 16) for i in (0, 2, 4)), c0, c1, 200)
+        if v.get("hook"): tag("hook", v["hook"], 70, (0, 0, 0), (255, 255, 255), 0, hook_end, 200)
+        if v.get("cta"): tag("cta", v["cta"], 60, (255, 255, 255), tuple(int(acc[i:i + 2], 16) for i in (0, 2, 4)), c0, c1, 200)
     for bi, blk in enumerate(EDL["blocks"]):
         if blk.get("card") and block_span(bi):
             cd = EDL["cards"][blk["card"]]; png = f"{d}/card_{bi}.png"
             card_list(png, tuple(int(acc[i:i + 2], 16) for i in (0, 2, 4)), cd["tag"], cd["items"])
             s, e = block_span(bi); ov.append((png, s, e))
-    song = v.get("music") or EDL.get("music")
-    if song:
+    song = v.get("music", EDL.get("music"))
+    if song is False:
+        run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", f"{total + 0.5:.2f}", f"{d}/music.wav"])
+    elif song:
         run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-ss", str(v.get("music_start", EDL.get("music_start", 0))), "-i", song, "-t", f"{total + 0.5:.2f}",
              "-vn", "-af", f"loudnorm=I=-20:TP=-2,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.5):.2f}:d=1.5", "-ar", "44100", "-ac", "2", f"{d}/music.wav"])
     else:

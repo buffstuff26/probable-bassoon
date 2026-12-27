@@ -1,0 +1,194 @@
+{
+ "name": "rack_height",
+ "style": "clean",
+ "keyword": "BULLDOG",
+ "music": false,
+ "level": true,
+ "max_gap": 0.28,
+ "air": 0.09,
+ "punch": 1.08,
+ "caption": {
+  "lower": true,
+  "y": 1499,
+  "size": 100,
+  "outline": 6
+ },
+ "sources": {
+  "8760": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8760.mov",
+  "8761": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8761.mov",
+  "8763": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8763.mov",
+  "8768": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8768.mov",
+  "8772": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8772.mov",
+  "8774": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8774.mov",
+  "8779": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8779.mov",
+  "8781": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8781.mov",
+  "8785": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8785.mov"
+ },
+ "words": {
+  "8760": "/tmp/claude-0/s/470097458207/scratchpad/bd/job/8760.json",
+  "8761": "/tmp/claude-0/s/470097458207/scratchpad/bd/job/8761.json",
+  "8763": "/tmp/claude-0/s/470097458207/scratchpad/bd/job/8763.json",
+  "8768": "/tmp/claude-0/s/470097458207/scratchpad/bd/job/8768.json",
+  "8772": "/tmp/claude-0/s/470097458207/scratchpad/bd/job/8772.json",
+  "8774": "/tmp/claude-0/s/470097458207/scratchpad/bd/job/8774.json",
+  "8779": "/tmp/claude-0/s/470097458207/scratchpad/bd/job/8779.json",
+  "8781": "/tmp/claude-0/s/470097458207/scratchpad/bd/job/8781.json"
+ },
+ "fix": {
+  "8763": {
+   "6": "100kg,"
+  },
+  "8768": {
+   "17": "bench,"
+  },
+  "8774": {
+   "85": "wrist,",
+   "96": "bar,",
+   "101": "locked,",
+   "109": "width,",
+   "113": "press,"
+  },
+  "8779": {
+   "12": "",
+   "13": "unrack"
+  },
+  "8781": {
+   "12": "out,",
+   "21": "unrack",
+   "32": "on",
+   "36": "positioning,"
+  },
+  "8760": {
+   "61": "unrack,"
+  }
+ },
+ "blocks": [
+  {
+   "src": "8763",
+   "keep": [
+    [
+     0,
+     26
+    ]
+   ]
+  },
+  {
+   "src": "8768",
+   "keep": [
+    [
+     0,
+     26
+    ]
+   ]
+  },
+  {
+   "src": "8772",
+   "keep": [
+    [
+     0,
+     48
+    ]
+   ]
+  },
+  {
+   "src": "8774",
+   "keep": [
+    [
+     69,
+     123
+    ]
+   ]
+  },
+  {
+   "src": "8779",
+   "keep": [
+    [
+     0,
+     15
+    ]
+   ]
+  },
+  {
+   "src": "8781",
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ]
+  },
+  {
+   "src": "8760",
+   "keep": [
+    [
+     57,
+     73
+    ]
+   ]
+  },
+  {
+   "src": "8760",
+   "t": [
+    66.0,
+    68.4
+   ],
+   "silent": true
+  },
+  {
+   "src": "8760",
+   "t": [
+    73.4,
+    79.2
+   ],
+   "silent": true
+  },
+  {
+   "src": "8761",
+   "t": [
+    12.86,
+    14.0
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "file": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8785.mov",
+   "start": 7.9,
+   "src": "8781",
+   "word": 24,
+   "to": 40,
+   "full": true,
+   "tail": 0.6
+  }
+ ],
+ "cards": {},
+ "variants": {
+  "1": {
+   "sp": 1.0,
+   "mir": false,
+   "zoom": 1.0,
+   "eq": "null",
+   "font": "DejaVu Sans",
+   "acc": "FEBA21",
+   "cold": null,
+   "bpm": 86,
+   "root": 47,
+   "hook": "",
+   "cta": "",
+   "overlays": [
+    {
+     "file": "/home/user/probable-bassoon/tools/trial_reel/assets/title_100kg_bench.png",
+     "block": 0,
+     "dur": 2.8
+    },
+    {
+     "file": "/home/user/probable-bassoon/tools/trial_reel/assets/cta_bulldog.mov",
+     "block": 8,
+     "offset": 0.6,
+     "dur": 3.65,
+     "y": 280
+    }
+   ]
+  }
+ }
+}

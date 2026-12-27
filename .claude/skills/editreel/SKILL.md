@@ -72,6 +72,13 @@ Write `reels/<name>/edl.json`:
 ```
 `python3 tools/trial_reel/render.py reels/<name>/edl.json <job>/work <job>/out 1`
 
+## Calvin's own look (use this unless he asks for another)
+Matches his Bulldog grip reel: small lowercase captions, big three-line title for 2.8 s, no labels, no music, animated CTA.
+Copy `reels/rack_height/edl.json`. It sets `caption.lower`, `music: false`, `level: true`, empty `hook`/`cta`, and `overlays`
+with the title and CTA lettering lifted from that reel (`tools/trial_reel/assets/`). CTAs exist for "Bulldog" and "Rack".
+Structure: title and promise, why it matters, how to do it, right vs wrong demo, a real set with the CTA over it, "follow for more".
+Put a comma in `fix` where a caption should break. The CTA word on screen must match the word he says, if he says one.
+
 ## Check before showing it
 1. `python3 tools/trial_reel/verify.py <out>` shows no fillers, repeats or clipped words. For a bad edge set `times`.
 2. Look at a one-frame-per-second tile and full-size frames of the hook, each label, each popup and the CTA: nothing
