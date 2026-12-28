@@ -1,0 +1,271 @@
+{
+ "name": "glute_rdl",
+ "style": "clean",
+ "keyword": "",
+ "sources": {
+  "raw1": "/tmp/claude-0/s/470097458207/scratchpad/rdl/raw/raw1.mp4"
+ },
+ "words": {
+  "raw1": "/tmp/claude-0/s/470097458207/scratchpad/rdl/job/raw1.json"
+ },
+ "fix": {
+  "raw1": {
+   "342": "glutes,",
+   "347": "RDLs,",
+   "355": "exercise,",
+   "359": "one,",
+   "366": "it,",
+   "374": "bar,",
+   "384": "RDL,",
+   "402": "bar,",
+   "407": "here,",
+   "416": "exercise,",
+   "430": "standard",
+   "433": "deadlift,",
+   "450": "hips,",
+   "454": "back,",
+   "468": "flexion,",
+   "472": "hip,",
+   "482": "bar,",
+   "487": "about,",
+   "495": "heels,",
+   "511": "is,",
+   "520": "here,",
+   "525": "forward,",
+   "531": "knees,",
+   "535": "alongside,",
+   "548": "hips,",
+   "558": "RDL,",
+   "564": "here,",
+   "567": "stretch,",
+   "573": "sides,",
+   "584": "breathing",
+   "586": "bracing,",
+   "594": "knees,",
+   "607": "that,",
+   "613": "mistake,",
+   "618": "thighs",
+   "620": "here,",
+   "626": "focus,",
+   "637": "knees,",
+   "641": "bending,",
+   "648": "is,",
+   "659": "helps,",
+   "662": "leg"
+  }
+ },
+ "max_gap": 0.28,
+ "air": 0.09,
+ "punch": 1.1,
+ "caption": {
+  "lower": true,
+  "y": 1499,
+  "size": 100,
+  "outline": 6
+ },
+ "music": false,
+ "level": true,
+ "cards": {},
+ "blocks": [
+  {
+   "src": "raw1",
+   "keep": [
+    [
+     333,
+     355
+    ]
+   ]
+  },
+  {
+   "src": "raw1",
+   "keep": [
+    [
+     358,
+     377
+    ],
+    [
+     385,
+     407
+    ]
+   ]
+  },
+  {
+   "src": "raw1",
+   "keep": [
+    [
+     410,
+     437
+    ]
+   ]
+  },
+  {
+   "src": "raw1",
+   "keep": [
+    [
+     438,
+     445
+    ],
+    [
+     448,
+     454
+    ],
+    [
+     456,
+     472
+    ]
+   ]
+  },
+  {
+   "src": "raw1",
+   "keep": [
+    [
+     475,
+     495
+    ]
+   ]
+  },
+  {
+   "src": "raw1",
+   "keep": [
+    [
+     502,
+     558
+    ]
+   ]
+  },
+  {
+   "src": "raw1",
+   "keep": [
+    [
+     559,
+     576
+    ]
+   ]
+  },
+  {
+   "src": "raw1",
+   "t": [
+    319.0,
+    326.8
+   ]
+  },
+  {
+   "src": "raw1",
+   "t": [
+    327.5,
+    331.9
+   ]
+  },
+  {
+   "src": "raw1",
+   "t": [
+    332.4,
+    340.7
+   ]
+  },
+  {
+   "src": "raw1",
+   "t": [
+    309.3,
+    311.3
+   ]
+  },
+  {
+   "src": "raw1",
+   "t": [
+    312.0,
+    318.3
+   ]
+  },
+  {
+   "src": "raw1",
+   "keep": [
+    [
+     657,
+     663
+    ]
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "file": "/tmp/claude-0/s/470097458207/scratchpad/rdl/raw/raw1.mp4",
+   "start": 78.6,
+   "src": "raw1",
+   "word": 348,
+   "to": 355,
+   "full": true
+  },
+  {
+   "file": "/tmp/claude-0/s/470097458207/scratchpad/rdl/raw/raw1.mp4",
+   "start": 83.0,
+   "src": "raw1",
+   "word": 389,
+   "to": 402,
+   "full": true
+  },
+  {
+   "file": "/tmp/claude-0/s/470097458207/scratchpad/rdl/raw/raw1.mp4",
+   "start": 92.7,
+   "src": "raw1",
+   "word": 475,
+   "to": 495,
+   "full": true
+  },
+  {
+   "file": "/tmp/claude-0/s/470097458207/scratchpad/rdl/raw/raw1.mp4",
+   "start": 100.9,
+   "src": "raw1",
+   "word": 549,
+   "to": 558,
+   "full": true
+  }
+ ],
+ "variants": {
+  "1": {
+   "sp": 1.0,
+   "mir": false,
+   "zoom": 1.0,
+   "eq": "null",
+   "font": "DejaVu Sans",
+   "acc": "FEBA21",
+   "cold": null,
+   "bpm": 86,
+   "root": 47,
+   "hook": "",
+   "cta": "",
+   "overlays": [
+    {
+     "file": "tools/trial_reel/assets/title_glute_rdl.png",
+     "block": 0,
+     "offset": 0,
+     "dur": 2.8
+    },
+    {
+     "file": "tools/trial_reel/assets/mark_x.mov",
+     "block": 7,
+     "offset": 1.9,
+     "dur": 5.7,
+     "x": 640,
+     "y": 250
+    },
+    {
+     "file": "tools/trial_reel/assets/mark_ok.mov",
+     "block": 8,
+     "offset": 0.5,
+     "dur": 3.8,
+     "x": 640,
+     "y": 250
+    },
+    {
+     "file": "tools/trial_reel/assets/mark_shin.mov",
+     "block": 9,
+     "offset": 2.4,
+     "dur": 5.6,
+     "x": 0,
+     "y": 0
+    }
+   ]
+  }
+ }
+}

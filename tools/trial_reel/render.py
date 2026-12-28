@@ -339,7 +339,9 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             e = min(max(e, nxt), s + 2.0, nxt)          # hold until the next cue, never more than 2 s
             if low:
                 cp = EDL["caption"]; txt = re.sub(r"[.,?!](?=\s|$)", "", txt).lower()
-                txt = re.sub(r"\bi(?=\b|')", "I", txt).replace("rpe", "RPE")
+                txt = re.sub(r"\bi(?=\b|')", "I", txt)
+                txt = re.sub(r"\brdl(s?)\b", r"RDL\1", txt)
+                txt = re.sub(r"\brpe\b", "RPE", txt)
                 fs = cp.get("size", 100); wd = ImageFont.truetype(f"{FONTS}/Montserrat-800.ttf", 100).getlength(txt) * fs / 162
                 if wd > 960: fs = int(fs * 960 / wd)
                 ev.append(f"Dialogue: 1,{ass_t(s)},{ass_t(e)},Low,,0,0,0,,{{\\fs{fs}\\pos(540,{cp.get('y', 1498)})}}{txt}"); continue
