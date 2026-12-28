@@ -155,6 +155,14 @@
  ],
  "popups": [
   {
+   "file": "/tmp/claude-0/s/470097458207/scratchpad/bd/bench_stock.png",
+   "src": "8772",
+   "word": 18,
+   "to": 30,
+   "w": 820,
+   "y": 650
+  },
+  {
    "file": "/tmp/claude-0/s/470097458207/scratchpad/bd/raw/8785.mov",
    "start": 7.9,
    "src": "8781",
