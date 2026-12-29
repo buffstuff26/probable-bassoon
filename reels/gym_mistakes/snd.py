@@ -21,8 +21,8 @@ def key():
     t=T(.03);return bp(rng.standard_normal(len(t)),1500,7000)*np.exp(-t*160)
 def put(x,t,g):
     i=max(0,round(t*SR));x=x[:N-i];fx[i:i+len(x)]+=x*g
-for a in (B['m1a'][0],w(314),B['m3a'][0],B['m4a'][0],B['m5a'][0],w(220)): put(whoosh(.3),a-.2,.12)
-for a in (B['m1a'][0],w(314),B['m3a'][0],B['m4a'][0],B['m5a'][0],w(221)): put(popx(420),a,.22)
+for a in (228,316,23,121,158): put(popx(420),w(a),.16)
+put(popx(420),B['cta'][0],.2)
 m=v+fx; wavfile.write('mix.wav',SR,m.astype(np.float32))
 subprocess.run("ffmpeg -v error -y -i mix.wav -af alimiter=limit=0.84:level=disabled -ar 48000 -ac 2 audio.wav",shell=True,check=True)
 subprocess.run("ffmpeg -hide_banner -i audio.wav -af ebur128=peak=true -f null - 2>&1 | tail -12 | grep -E 'I:|LRA:|Peak:'",shell=True)

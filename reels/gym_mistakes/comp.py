@@ -1,7 +1,7 @@
 import json,subprocess,sys,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 d=json.load(open('tl.json')); sc=[]; W={w[3]:w for w in d['words']}
-R='/home/user/probable-bassoon/reels/'; RAW='../bd/raw/'
+R='/home/user/probable-bassoon/reels/'; RAW='../../bd/raw/'
 SH=120
 fade=np.ones((1920,1,1),np.float32); y=np.arange(1920); fade[:,0,0]=np.clip(1-(y-1500)/220,0,1)
 def rd(cmd,w,h):
@@ -11,14 +11,16 @@ def rd(cmd,w,h):
         if len(b)<n: break
         yield Image.frombuffer('RGB',(w,h),b,'raw','RGB',0,1)
 def clip(f,ss,t,vf,w,h): return list(rd(['ffmpeg','-v','error','-ss',str(ss),'-t',f'{t:.3f}','-i',f,'-vf',f'fps=30,{vf},scale={w}:{h}','-f','rawvideo','-pix_fmt','rgb24','-'],w,h))
-VR=[1e9,1e9]
+w=lambda i:W[i][0]-.02
+SQ='squat_setup/out/squat_setup_v1.mp4'; HS='squat_warmup/out/squat_warmup_v1.mp4'
+BR=[(w(253),w(262),RAW+'8760.mov',73.4,'crop=iw*0.85:ih*0.85:0:ih*0.12'),(w(373),d['blocks']['m2d'][1],R+HS,25.0,'null'),(w(63),w(68),R+SQ,39.05,'null'),(w(186),w(194),RAW+'8776.mov',38.6,'null')]
 cuts=[]; last=-9; z=0; pb=None
 for p in d['P']:
     if p[4]!=pb: z=0;last=p[2];pb=p[4]
     elif p[2]-last>1.5: z^=1;last=p[2]
     cuts.append((p[2],z,last))
 def zoom(t):
-    c=[c for c in cuts if c[0]<=t+1e-6][-1]; return (1.09 if c[1] else 1.0)+min(.03,.012*(t-c[2]))
+    c=[c for c in cuts if c[0]<=t+1e-6][-1]; return (1.06 if c[1] else 1.0)
 def full(im,t):
     k=zoom(t); w,h=1080/k,(1920-SH)/k; cx=540-(540-500)*(k-1)*3; x=max(0,min(cx-w/2,1080-w)); yy=SH+max(0,(1920-SH-h)*.45); w=min(w,1080-x); h=min(h,1920-yy)
     q=im.resize((1080,1920-SH),Image.BILINEAR,box=(x,yy,x+w,yy+h)); a=np.asarray(q); H=1920-SH; m=np.concatenate([a,np.asarray(q.resize((1080,SH),Image.BILINEAR,box=(0,H-24,1080,H)))]); bl=np.asarray(Image.fromarray(m[H-160:]).filter(ImageFilter.GaussianBlur(26))); al=np.clip(np.arange(SH+160)/160,0,1)[:,None,None]
@@ -34,17 +36,11 @@ def frames(lo,hi,need=None):
             if s[0]=='cols':
                 for k,wi in enumerate((67,68,70)):
                     if t>=W[wi][0]: c=v[k]; b.paste(c[min(len(c)-1,int((t-W[wi][0])*30))],(45+k*335,345))
-        elif VR[0]<=t<VR[1]: b=v[3][min(len(v[3])-1,int((t-VR[0])*30))]
+        elif (q:=next((k for k,x in enumerate(BR) if x[0]<=t<x[1]),None)) is not None: b=v[q][min(len(v[q])-1,int((t-BR[q][0])*30))]
         else: b=full(im,t)
         o=Image.open(f'fr/{f:05d}.png').convert('RGBA'); b=b.copy(); b.paste(o.convert('RGB'),(0,0),o.getchannel('A')); yield f,b
-def clips(lo,hi):
-    v=[[],[],[],[]]; return v
-    if c[1]*30<hi and c[2]*30>lo:
-        v[0]=clip(R+'squat_setup/out/squat_setup_v1.mp4',39.1,4,'crop=1080:1586:0:150',320,470)
-        v[1]=clip(RAW+'8760.mov',73.4,5,'crop=iw*0.68:iw*0.68*470/320:0:ih*0.33',320,470)
-        v[2]=clip(R+'deadlift_back/out/deadlift_back_v1.mp4',47.4,3.8,'crop=784:1151:110:769',320,470)
-    if VR[0]*30<hi and VR[1]*30>lo: v[3]=clip(RAW+'8760.mov',73.4,VR[1]-VR[0]+.2,'crop=iw*0.85:ih*0.85:0:ih*0.12',1080,1920)
-    return v
+def clips(lo,hi): return [clip(f,ss,b-a+.1,vf,1080,1920) if a*30<hi and b*30>lo else [] for a,b,f,ss,vf in BR]
+if 'x' in sys.argv: print([(round(x[0],1),round(x[1]-x[0],1)) for x in BR])
 if sys.argv[1]=='list':
     L=[round(float(x)*30) for x in sys.argv[2].split(',')]; ims=[]
     for f in L: ims+= [b.resize((400,711)) for _,b in frames(f,f+1)]
