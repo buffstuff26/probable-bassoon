@@ -13,7 +13,7 @@ def rd(cmd,w,h):
 def clip(f,ss,t,vf,w,h): return list(rd(['ffmpeg','-v','error','-ss',str(ss),'-t',f'{t:.3f}','-i',f,'-vf',f'fps=30,{vf},scale={w}:{h}','-f','rawvideo','-pix_fmt','rgb24','-'],w,h))
 w=lambda i:W[i][0]-.02
 SQ='squat_setup/out/squat_setup_v1.mp4'; HS='squat_warmup/out/squat_warmup_v1.mp4'
-BR=[(w(253),d['blocks']['m1b'][1],'../raw/max1',4.2,'crop=1206:2142:0:240'),(w(373),d['blocks']['m2d'][1],R+HS,25.0,'null'),(w(63),w(68),R+SQ,39.05,'null'),(w(186),w(194),RAW+'8776.mov',38.6,'null')]
+BR=[(w(253),d['blocks']['m1b'][1],'../raw/max1',4.2,'crop=1206:2142:0:240'),(w(357),w(357)+2.9,'../raw/sq_short.mp4',0,'null'),(w(63),w(68),R+SQ,39.05,'null'),(w(186),w(194),RAW+'8776.mov',38.6,'null')]
 cuts=[]; last=-9; z=0; pb=None
 for p in d['P']:
     if p[4]!=pb: z=0;last=p[2];pb=p[4]
