@@ -21,10 +21,9 @@ for p in d['P']:
     cuts.append((p[2],z,last))
 def zoom(t):
     c=[c for c in cuts if c[0]<=t+1e-6][-1]; return (1.06 if c[1] else 1.0)
-def full(im,t):
-    k=zoom(t); w,h=1080/k,(1920-SH)/k; cx=540-(540-500)*(k-1)*3; x=max(0,min(cx-w/2,1080-w)); yy=SH+max(0,(1920-SH-h)*.45); w=min(w,1080-x); h=min(h,1920-yy)
-    q=im.resize((1080,1920-SH),Image.BILINEAR,box=(x,yy,x+w,yy+h)); a=np.asarray(q); H=1920-SH; m=np.concatenate([a,np.asarray(q.resize((1080,SH),Image.BILINEAR,box=(0,H-24,1080,H)))]); bl=np.asarray(Image.fromarray(m[H-160:]).filter(ImageFilter.GaussianBlur(26))); al=np.clip(np.arange(SH+160)/160,0,1)[:,None,None]
-    m=m.astype(np.float32); m[H-160:]=m[H-160:]*(1-al)+bl*al; return Image.fromarray(m.astype(np.uint8))
+def full(im,t):  # real footage edge to edge, anchored to the bottom of the shot
+    k=1920/1800*(zoom(t)-1)*.67+1920/1800; w,h=1080/k,1920/k; x=max(0,min(500-w/2,1080-w))
+    return im.resize((1080,1920),Image.LANCZOS,box=(x,1920-h,x+w,1920))
 def frames(lo,hi,need=None):
     v=clips(lo,hi)
     for i,im in enumerate(rd(['ffmpeg','-v','error','-ss',f'{lo/30:.4f}','-i','face.mkv','-frames:v',str(hi-lo),'-f','rawvideo','-pix_fmt','rgb24','-'],1080,1920)):
