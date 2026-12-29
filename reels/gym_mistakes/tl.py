@@ -17,7 +17,7 @@ tl,_=g['build_timeline']({}); W=json.load(open(S+'/job/raw1.json'))
 P=[];t=0
 for s,a,b,bi,_ in tl:
     n=max(1,round((b-a)/B[bi][3]*30)); P.append([a,a+n/30*B[bi][3],t,n,bi]); t+=n/30
-e=P[-1][1]; P.append([e,e+34/30,t,34,20]); t+=34/30   # hold on the CTA
+e=P[-1][1]; P.append([e,e+34/30,t,34,20]); t+=34/30   # spare frames; the final cut ends at frame 2415, right after the last word
 def o(x,bi):
     c=[p for p in P if p[4]==bi]
     for a,b,ot,n,_ in c:
