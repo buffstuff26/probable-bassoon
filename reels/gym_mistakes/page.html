@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Po;font-weight:800;src:url(fonts/p8.woff2)}@font-face{font-family:Po;font-weight:600;src:url(fonts/p6.woff2)}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Po;font-weight:800;color:#fff}
+.a{position:absolute;left:0;width:1080px;text-align:center}.o{-webkit-text-stroke:16px #000;paint-order:stroke fill;line-height:1.14}
+</style></head><body><div id="r"></div><script>
+let W={},B,GR=[],A;const w=i=>W[i][0],C=x=>Math.max(0,Math.min(1,x));
+const L=(t,a,b,y,z,h,c='#fff')=>t<a||t>=b?'':`<div class="a o" style="top:${y}px;font-size:${z}px;color:${c};transform:scale(${1-.12*(1-C((t-a)/.1))})">${h}</div>`;
+window.init=d=>{d.words.forEach(x=>W[x[3]]=x);B=d.blocks;let c=[];d.words.forEach(x=>{const p=c[c.length-1],n=c.reduce((a,y)=>a+y[2].length+1,0);if(c.length&&(c.length>=4||n+x[2].length>20||/[.,]$/.test(p[2])||x[4]!=p[4]||x[0]-p[1]>.4)){GR.push(c);c=[]}c.push(x)});GR.push(c);
+ const e=k=>B[k][1],y='#FFD60A',N=(n,k,tt,l1,l2,end)=>[[B[k][0],end,150,250,n,y],[w(tt),end,425,l2?84:96,l1+(l2?'<br>'+l2:'')]];
+ A=[[0,e('hook'),180,112,'5 gym mistakes'],[0,e('hook'),330,66,'I’d avoid if I started over'],
+ ...N(1,'m1a',228,'Maxing out','every week',B.m1b[0]+.7),[w(269),e('m1b'),270,120,'1 rep max'],[w(272),e('m1b'),420,84,'every single week'],
+ [w(282),e('m1c'),240,120,'Testing'],[w(283),e('m1c'),385,84,'is not'],[w(285),e('m1c'),490,120,'training'],[w(300),w(306),300,130,'Fatigue'],
+ ...N(2,'m2a',316,'Not tracking','',B.m2b[0]+.5),[w(325),e('m2b'),300,96,'How will you know?'],[w(340),e('m2c'),300,96,'Don’t eyeball it'],[w(358),w(362),250,108,'Progressive<br>overload'],[w(374),e('m2d'),270,110,'Add weight'],[w(379),e('m2d'),415,110,'or add reps'],
+ ...N(3,'m3a',23,'Ego lifting','',B.m3b[0]+.6),[w(44),w(48),300,110,'Drop the weight'],[w(53),e('m3c'),300,106,'Proper technique'],[w(67),w(76),200,100,'Squat'],[w(68),w(76),320,100,'Bench'],[w(70),w(76),440,100,'Deadlift'],
+ ...N(4,'m4a',102,'Not sleeping','enough',B.m4b[0]),[w(112),e('m4b'),200,100,'Train hard'],[w(115),e('m4b'),320,100,'Eat clean'],[w(121),e('m4b'),440,100,'No sleep',y],[w(128),e('m4c'),270,130,'7 to 9 hours'],[w(132),e('m4c'),430,84,'every night'],
+ ...N(5,'m5a',158,'Copying','advanced lifters',B.m5b[0]),[w(174),w(184),260,100,'Works for them'],[w(180),e('m5b'),390,100,'Maybe not for you'],[w(198),e('m5c'),260,120,'Injured'],[w(202),e('m5c'),405,120,'Quit'],
+ [B.cta[0],w(220),290,110,'Want a coach?'],[w(220),1e9,150,120,'Comment'],[w(221),1e9,290,232,'COACH',y]]};
+window.draw=t=>{let h=A.map(x=>L(t,...x)).join('');const k=GR.findIndex((g,i)=>t>=g[0][0]-.02&&t<(i+1<GR.length?Math.min(GR[i+1][0][0]-.02,g[g.length-1][1]+.5):1e9));
+ if(k>=0)h+=`<div class="a o" style="top:1505px;font-size:70px">${GR[k].map(x=>x[2]).join(' ').replace(/[.,]$/,'')}</div>`;
+ if(h===window.last)return false;window.last=h;document.getElementById('r').innerHTML=h;return true};
+</script></body></html>
