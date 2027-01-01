@@ -1,0 +1,240 @@
+{
+ "name": "leg_drive_feet_series",
+ "style": "clean",
+ "keyword": "BENCH",
+ "music": false,
+ "level": true,
+ "max_gap": 0.28,
+ "air": 0.09,
+ "punch": 1.12,
+ "punch_y": 0.6,
+ "caption": {
+  "lower": true,
+  "y": 1499,
+  "size": 100,
+  "outline": 6,
+  "pairs": true
+ },
+ "frame": {
+  "c05": [
+   1.08,
+   0,
+   0
+  ],
+  "c11": [
+   1.08,
+   0,
+   0
+  ],
+  "c01": [
+   1.1,
+   0.7,
+   0
+  ]
+ },
+ "sources": {
+  "c01": "/tmp/claude-0/s/278688128895/scratchpad/leg/v/c01.bin",
+  "c05": "/tmp/claude-0/s/278688128895/scratchpad/leg/v/c05.bin",
+  "c11": "/tmp/claude-0/s/278688128895/scratchpad/leg/v/c11.bin"
+ },
+ "words": {
+  "c01": "/tmp/claude-0/s/278688128895/scratchpad/leg/job/c01.json",
+  "c05": "/tmp/claude-0/s/278688128895/scratchpad/leg/job/c05.json",
+  "c11": "/tmp/claude-0/s/278688128895/scratchpad/leg/job/c11.json"
+ },
+ "fix": {
+  "c05": {
+   "6": "your",
+   "7": "feet,"
+  },
+  "c11": {
+   "5": "you,",
+   "32": "shin,",
+   "128": "bench",
+   "38": "gym,"
+  },
+  "c01": {
+   "302": "degrees,",
+   "309": "to",
+   "325": "forward,",
+   "344": "back,",
+   "353": "up,",
+   "386": "curl,",
+   "413": "thighs,",
+   "459": "degrees,",
+   "194": "because",
+   "193": "barefoot,",
+   "188": "possible,",
+   "432": "range,",
+   "337": "right"
+  }
+ },
+ "blocks": [
+  {
+   "src": "c05",
+   "keep": [
+    [
+     0,
+     11
+    ]
+   ]
+  },
+  {
+   "src": "c11",
+   "keep": [
+    [
+     0,
+     54
+    ]
+   ]
+  },
+  {
+   "src": "c11",
+   "keep": [
+    [
+     113,
+     128
+    ]
+   ]
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     338,
+     367
+    ]
+   ]
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     298,
+     336
+    ]
+   ]
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     372,
+     403
+    ]
+   ]
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     409,
+     439
+    ]
+   ]
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     452,
+     462
+    ]
+   ]
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     42,
+     65
+    ]
+   ]
+  },
+  {
+   "src": "c01",
+   "keep": [
+    [
+     179,
+     200
+    ]
+   ]
+  }
+ ],
+ "popups": [
+  {
+   "file": "/tmp/claude-0/s/278688128895/scratchpad/leg/cut_feet.mp4",
+   "start": 0,
+   "src": "c11",
+   "word": 8,
+   "to": 17,
+   "full": true
+  },
+  {
+   "file": "/tmp/claude-0/s/278688128895/scratchpad/leg/cut_drive.mp4",
+   "start": 0,
+   "src": "c01",
+   "word": 414,
+   "to": 422,
+   "full": true
+  }
+ ],
+ "cards": {},
+ "variants": {
+  "1": {
+   "sp": 1.0,
+   "mir": false,
+   "zoom": 1.0,
+   "eq": "null",
+   "font": "DejaVu Sans",
+   "acc": "FEBA21",
+   "cold": null,
+   "bpm": 86,
+   "root": 47,
+   "hook": "",
+   "cta": "",
+   "overlays": [
+    {
+     "file": "/tmp/claude-0/s/278688128895/scratchpad/leg/assets/title_feet.png",
+     "block": 0,
+     "dur": 2.8
+    },
+    {
+     "file": "/tmp/claude-0/s/278688128895/scratchpad/leg/assets/mark_x.mov",
+     "block": 3,
+     "offset": 0.5,
+     "dur": 6.3,
+     "x": 615,
+     "y": 250
+    },
+    {
+     "file": "/tmp/claude-0/s/278688128895/scratchpad/leg/assets/mark_ok.mov",
+     "block": 4,
+     "offset": 0.3,
+     "dur": 4.2,
+     "x": 615,
+     "y": 250
+    },
+    {
+     "file": "/tmp/claude-0/s/278688128895/scratchpad/leg/assets/cta_bench.mov",
+     "block": 9,
+     "offset": -0.55,
+     "dur": 3.65,
+     "y": 280
+    }
+   ]
+  }
+ },
+ "times": {
+  "c01": {
+   "439": [
+    102.8,
+    102.97
+   ],
+   "452": [
+    107.13,
+    107.33
+   ]
+  }
+ }
+}
